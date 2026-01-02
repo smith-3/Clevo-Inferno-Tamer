@@ -1,0 +1,15 @@
+[Unit]
+Description=Automatic Fan Control for Clevo Laptops
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/fan_monitor.py
+Restart=on-failure
+RestartSec=10
+
+# Security hardening
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target
